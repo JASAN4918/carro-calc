@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare two loan offers: which costs less in total?</title><meta name="description" content="Compare two car loan offers side by side. Dealers often stretch the loan to lower the payment; see what each offer really costs in total.">
+<link rel="alternate" hreflang="en" href="https://jasan4918.github.io/carro-calc/compare.html"><link rel="alternate" hreflang="es" href="https://jasan4918.github.io/carro-calc/es/compare.html">
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222}label{display:flex;justify-content:space-between;gap:1rem;margin:.4rem 0}input[type=number]{width:9rem}button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem}#err{color:#b00}dl{display:grid;grid-template-columns:auto auto;gap:.3rem 1rem}dd{margin:0;font-weight:600}</style>
+</head><body>
+<p><a href="es/compare.html">En español</a></p>
+<h1>Compare two loan offers: which costs less in total?</h1><p>A lower monthly payment can cost you more. Enter both offers and compare the total you will pay.</p>
+<form id="calc" data-fn="compare" data-err="Check your numbers">
+<label>Amount financed ($) <input name="amount" type="number" min="0" max="10000000" step="any" required></label>
+<label>Offer A: interest rate (APR %) <input name="aprA" type="number" min="0" max="100" step="any" required></label>
+<label>Offer A: loan length (months) <input name="monthsA" type="number" min="1" max="120" step="1" required></label>
+<label>Offer B: interest rate (APR %) <input name="aprB" type="number" min="0" max="100" step="any" required></label>
+<label>Offer B: loan length (months) <input name="monthsB" type="number" min="1" max="120" step="1" required></label>
+<button>Calculate</button></form>
+<p id="err" role="alert"></p>
+<dl id="out" hidden><dt>Offer A: monthly payment</dt><dd data-out="paymentA"></dd><dt>Offer B: monthly payment</dt><dd data-out="paymentB"></dd><dt>Offer A: total you pay</dt><dd data-out="totalA"></dd><dt>Offer B: total you pay</dt><dd data-out="totalB"></dd><dt>Difference, A minus B (negative means A costs less)</dt><dd data-out="difference"></dd></dl>
+<p><small>Estimate only. Tax rules and fees vary by state and county; ask the dealer for a written buyer&#x27;s order.</small></p>
+<p>More tools: <a href="./">Car out-the-door price and payment calculator</a> · <a href="afford.html">How much car can I afford? Calculator</a></p>
+<script src="calc.js"></script><script src="page.js"></script>
+</body></html>

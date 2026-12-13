@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare dos ofertas de préstamo: ¿cuál cuesta menos en total?</title><meta name="description" content="Compare dos ofertas de préstamo de carro lado a lado. Los dealers suelen alargar el plazo para bajar el pago; vea cuánto cuesta realmente cada oferta.">
+<link rel="alternate" hreflang="en" href="https://jasan4918.github.io/carro-calc/compare.html"><link rel="alternate" hreflang="es" href="https://jasan4918.github.io/carro-calc/es/compare.html">
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222}label{display:flex;justify-content:space-between;gap:1rem;margin:.4rem 0}input[type=number]{width:9rem}button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem}#err{color:#b00}dl{display:grid;grid-template-columns:auto auto;gap:.3rem 1rem}dd{margin:0;font-weight:600}</style>
+</head><body>
+<p><a href="../compare.html">In English</a></p>
+<h1>Compare dos ofertas de préstamo: ¿cuál cuesta menos en total?</h1><p>Un pago mensual más bajo le puede costar más. Ponga las dos ofertas y compare el total que pagará.</p>
+<form id="calc" data-fn="compare" data-err="Revise los números">
+<label>Monto a financiar ($) <input name="amount" type="number" min="0" max="10000000" step="any" required></label>
+<label>Oferta A: tasa de interés (APR %) <input name="aprA" type="number" min="0" max="100" step="any" required></label>
+<label>Oferta A: plazo del préstamo (meses) <input name="monthsA" type="number" min="1" max="120" step="1" required></label>
+<label>Oferta B: tasa de interés (APR %) <input name="aprB" type="number" min="0" max="100" step="any" required></label>
+<label>Oferta B: plazo del préstamo (meses) <input name="monthsB" type="number" min="1" max="120" step="1" required></label>
+<button>Calcular</button></form>
+<p id="err" role="alert"></p>
+<dl id="out" hidden><dt>Oferta A: pago mensual</dt><dd data-out="paymentA"></dd><dt>Oferta B: pago mensual</dt><dd data-out="paymentB"></dd><dt>Oferta A: total que pagará</dt><dd data-out="totalA"></dd><dt>Oferta B: total que pagará</dt><dd data-out="totalB"></dd><dt>Diferencia, A menos B (negativo significa que A cuesta menos)</dt><dd data-out="difference"></dd></dl>
+<p><small>Solo es un estimado. Los impuestos y cargos cambian según el estado y el condado; pida al dealer la orden de compra por escrito.</small></p>
+<p>Más herramientas: <a href="./">Calculadora de precio final y pago mensual de carro</a> · <a href="afford.html">¿Cuánto carro puedo pagar? Calculadora</a></p>
+<script src="../calc.js"></script><script src="../page.js"></script>
+</body></html>

@@ -56,8 +56,22 @@
     return { maxPrice: price, outTheDoor: d.outTheDoor, financed: d.financed, payment: d.payment, totalInterest: d.totalInterest };
   }
 
+  // Two loan offers for the same amount: monthly payment, total paid, and A minus B.
+  function compare(input) {
+    var amount = num('amount', input.amount, 0, 10000000);
+    function offer(s) {
+      var apr = num('apr' + s, input['apr' + s], 0, 100);
+      var months = num('months' + s, input['months' + s], 1, 120);
+      if (months !== Math.floor(months)) throw new Error('months' + s + ': must be a whole number');
+      var payment = deal({ price: amount, apr: apr, months: months }).payment;
+      return { payment: payment, total: round(payment * months) };
+    }
+    var a = offer('A'), b = offer('B');
+    return { paymentA: a.payment, paymentB: b.payment, totalA: a.total, totalB: b.total, difference: round(a.total - b.total) };
+  }
+
   function round(x) { return Math.round(x * 100) / 100; }
 
-  root.CarCalc = { deal: deal, afford: afford };
+  root.CarCalc = { deal: deal, afford: afford, compare: compare };
   if (typeof module !== 'undefined') module.exports = root.CarCalc;
 })(typeof window !== 'undefined' ? window : globalThis);
