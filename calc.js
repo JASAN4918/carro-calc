@@ -70,8 +70,39 @@
     return { paymentA: a.payment, paymentB: b.payment, totalA: a.total, totalB: b.total, difference: round(a.total - b.total) };
   }
 
+  // House hack: buy a 2-4 unit home, live in one unit, rent the others. Estimate only (no closing costs).
+  function houseHack(input) {
+    var price = num('price', input.price, 0, 10000000);
+    var downPct = num('downPct', input.downPct, 0, 100);
+    var rate = num('rate', input.rate, 0, 30);
+    var years = num('years', input.years === undefined ? 30 : input.years, 1, 40);
+    if (years !== Math.floor(years)) throw new Error('years: must be a whole number');
+    var taxesYear = num('taxesYear', input.taxesYear || 0, 0, 1000000);
+    var insuranceYear = num('insuranceYear', input.insuranceYear || 0, 0, 1000000);
+    var hoaMonth = num('hoaMonth', input.hoaMonth || 0, 0, 100000);
+    var rentOther = num('rentOther', input.rentOther || 0, 0, 1000000);
+    var vacancyPct = num('vacancyPct', input.vacancyPct === undefined ? 5 : input.vacancyPct, 0, 100);
+    var repairsPct = num('repairsPct', input.repairsPct === undefined ? 5 : input.repairsPct, 0, 100);
+    var capexPct = num('capexPct', input.capexPct === undefined ? 5 : input.capexPct, 0, 100);
+    var yourRentNow = num('yourRentNow', input.yourRentNow, 0, 1000000);
+
+    var loan = price * (1 - downPct / 100);
+    var r = rate / 1200, n = years * 12;
+    var pi = r === 0 ? loan / n : loan * r / (1 - Math.pow(1 + r, -n));
+    var rentCosts = rentOther * (vacancyPct + repairsPct + capexPct) / 100;
+    var costs = pi + taxesYear / 12 + insuranceYear / 12 + hoaMonth + rentCosts;
+    var net = costs - rentOther;
+    return {
+      mortgagePI: round(pi),
+      totalCost: round(costs),
+      netHousingCost: round(net),
+      savingsVsRenting: round(yourRentNow - net),
+      cashNeeded: round(price * downPct / 100)
+    };
+  }
+
   function round(x) { return Math.round(x * 100) / 100; }
 
-  root.CarCalc = { deal: deal, afford: afford, compare: compare };
+  root.CarCalc = { deal: deal, afford: afford, compare: compare, houseHack: houseHack };
   if (typeof module !== 'undefined') module.exports = root.CarCalc;
 })(typeof window !== 'undefined' ? window : globalThis);

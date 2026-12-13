@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analizador de house hack: ¿cuánto le cuesta realmente vivir ahí?</title><meta name="description" content="Compre una casa de 2 a 4 unidades, viva en una y deje que la renta de las otras pague la hipoteca. Vea cuánto le cuesta realmente vivir ahí cada mes. Es solo un estimado y no incluye los costos de cierre.">
+<link rel="alternate" hreflang="en" href="https://jasan4918.github.io/carro-calc/house-hack.html"><link rel="alternate" hreflang="es" href="https://jasan4918.github.io/carro-calc/es/house-hack.html">
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222}label{display:flex;justify-content:space-between;gap:1rem;margin:.4rem 0}input[type=number]{width:9rem}button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem}#err{color:#b00}dl{display:grid;grid-template-columns:auto auto;gap:.3rem 1rem}dd{margin:0;font-weight:600}</style>
+</head><body>
+<p><a href="../house-hack.html">In English</a></p>
+<h1>Analizador de house hack: ¿cuánto le cuesta realmente vivir ahí?</h1><p>Antes de hacer una oferta por un dúplex, triplex o cuádruplex, revise los números mensuales: hipoteca, impuestos, seguro y reservas para desocupación y reparaciones.</p>
+<form id="calc" data-fn="houseHack" data-err="Revise los números">
+<label>Precio de la propiedad ($) <input name="price" type="number" min="0" step="any" required></label>
+<label>Enganche (% del precio) <input name="downPct" type="number" min="0" max="100" step="any" required></label>
+<label>Tasa de interés de la hipoteca (%) <input name="rate" type="number" min="0" max="30" step="any" required></label>
+<label>Plazo de la hipoteca (años) <input name="years" type="number" min="1" max="40" step="1" value="30" required></label>
+<label>Impuestos de propiedad al año ($) <input name="taxesYear" type="number" min="0" max="1000000" step="any" value="0"></label>
+<label>Seguro de vivienda al año ($) <input name="insuranceYear" type="number" min="0" max="1000000" step="any" value="0"></label>
+<label>Cuotas de la asociación al mes ($) <input name="hoaMonth" type="number" min="0" max="100000" step="any" value="0"></label>
+<label>Renta de las otras unidades (al mes, $) <input name="rentOther" type="number" min="0" max="1000000" step="any" value="0"></label>
+<label>Reserva por desocupación (% de la renta) <input name="vacancyPct" type="number" min="0" max="100" step="any" value="5"></label>
+<label>Reserva para reparaciones (% de la renta) <input name="repairsPct" type="number" min="0" max="100" step="any" value="5"></label>
+<label>Reserva para mejoras mayores (% de la renta) <input name="capexPct" type="number" min="0" max="100" step="any" value="5"></label>
+<label>Lo que paga hoy de renta (al mes, $) <input name="yourRentNow" type="number" min="0" max="1000000" step="any" required></label>
+<button>Calcular</button></form>
+<p id="err" role="alert"></p>
+<dl id="out" hidden><dt>Pago mensual de capital e interés de la hipoteca</dt><dd data-out="mortgagePI"></dd><dt>Costo mensual total de vivienda</dt><dd data-out="totalCost"></dd><dt>Lo que le cuesta vivir ahí cada mes (negativo significa que las rentas le pagan)</dt><dd data-out="netHousingCost"></dd><dt>Ahorro mensual vs. rentar ahora (negativo significa que cuesta más)</dt><dd data-out="savingsVsRenting"></dd><dt>Efectivo necesario para el enganche</dt><dd data-out="cashNeeded"></dd></dl>
+<p><small>Solo es un estimado. Los impuestos y cargos cambian según el estado y el condado; pida al dealer la orden de compra por escrito.</small></p>
+<p>Más herramientas: <a href="./">Calculadora de precio final y pago mensual de carro</a> · <a href="afford.html">¿Cuánto carro puedo pagar? Calculadora</a> · <a href="compare.html">Compare dos ofertas de préstamo: ¿cuál cuesta menos en total?</a></p>
+<script src="../calc.js"></script><script src="../page.js"></script>
+</body></html>

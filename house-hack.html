@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>House-hack deal analyzer: what living there really costs you</title><meta name="description" content="Buy a 2 to 4 unit home, live in one unit, and let the rent from the others pay the mortgage. See what living there really costs you each month. This is an estimate and doesn&#x27;t include closing costs.">
+<link rel="alternate" hreflang="en" href="https://jasan4918.github.io/carro-calc/house-hack.html"><link rel="alternate" hreflang="es" href="https://jasan4918.github.io/carro-calc/es/house-hack.html">
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222}label{display:flex;justify-content:space-between;gap:1rem;margin:.4rem 0}input[type=number]{width:9rem}button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem}#err{color:#b00}dl{display:grid;grid-template-columns:auto auto;gap:.3rem 1rem}dd{margin:0;font-weight:600}</style>
+</head><body>
+<p><a href="es/house-hack.html">En español</a></p>
+<h1>House-hack deal analyzer: what living there really costs you</h1><p>Before you make an offer on a duplex, triplex or fourplex, check the monthly numbers: mortgage, taxes, insurance, and allowances for vacancy and repairs.</p>
+<form id="calc" data-fn="houseHack" data-err="Check your numbers">
+<label>Purchase price ($) <input name="price" type="number" min="0" step="any" required></label>
+<label>Down payment (% of price) <input name="downPct" type="number" min="0" max="100" step="any" required></label>
+<label>Mortgage interest rate (%) <input name="rate" type="number" min="0" max="30" step="any" required></label>
+<label>Mortgage length (years) <input name="years" type="number" min="1" max="40" step="1" value="30" required></label>
+<label>Property taxes per year ($) <input name="taxesYear" type="number" min="0" max="1000000" step="any" value="0"></label>
+<label>Homeowner&#x27;s insurance per year ($) <input name="insuranceYear" type="number" min="0" max="1000000" step="any" value="0"></label>
+<label>HOA fees per month ($) <input name="hoaMonth" type="number" min="0" max="100000" step="any" value="0"></label>
+<label>Rent from the other units (per month, $) <input name="rentOther" type="number" min="0" max="1000000" step="any" value="0"></label>
+<label>Vacancy allowance (% of rent) <input name="vacancyPct" type="number" min="0" max="100" step="any" value="5"></label>
+<label>Repairs allowance (% of rent) <input name="repairsPct" type="number" min="0" max="100" step="any" value="5"></label>
+<label>Capital reserve (% of rent) <input name="capexPct" type="number" min="0" max="100" step="any" value="5"></label>
+<label>What you pay to rent now (per month, $) <input name="yourRentNow" type="number" min="0" max="1000000" step="any" required></label>
+<button>Calculate</button></form>
+<p id="err" role="alert"></p>
+<dl id="out" hidden><dt>Monthly mortgage principal and interest</dt><dd data-out="mortgagePI"></dd><dt>Total monthly housing costs</dt><dd data-out="totalCost"></dd><dt>What living there costs you each month (negative means the rents pay you)</dt><dd data-out="netHousingCost"></dd><dt>Monthly savings vs. renting now (negative means it costs more)</dt><dd data-out="savingsVsRenting"></dd><dt>Cash needed for the down payment</dt><dd data-out="cashNeeded"></dd></dl>
+<p><small>Estimate only. Tax rules and fees vary by state and county; ask the dealer for a written buyer&#x27;s order.</small></p>
+<p>More tools: <a href="./">Car out-the-door price and payment calculator</a> · <a href="afford.html">How much car can I afford? Calculator</a> · <a href="compare.html">Compare two loan offers: which costs less in total?</a></p>
+<script src="calc.js"></script><script src="page.js"></script>
+</body></html>
