@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much car can I afford? Calculator</title><meta name="description" content="Start from the monthly payment you can handle and see the highest car price that fits, after tax, fees and your trade-in.">
+<link rel="alternate" hreflang="en" href="https://jasan4918.github.io/carro-calc/afford.html"><link rel="alternate" hreflang="es" href="https://jasan4918.github.io/carro-calc/es/afford.html">
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222}label{display:flex;justify-content:space-between;gap:1rem;margin:.4rem 0}input[type=number]{width:9rem}button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem}#err{color:#b00}dl{display:grid;grid-template-columns:auto auto;gap:.3rem 1rem}dd{margin:0;font-weight:600}</style>
+</head><body>
+<p><a href="es/afford.html">En español</a></p>
+<h1>How much car can I afford? Calculator</h1><p>Know your top price before you walk in. Enter the payment you can afford and see the most you should pay for the car itself.</p>
+<form id="calc" data-fn="afford" data-err="Check your numbers">
+<label>Monthly payment you can afford ($) <input name="budget" type="number" min="0" step="any" required></label>
+<label>Dealer and title fees ($) <input name="fees" type="number" min="0" step="any" value="0"></label>
+<label>Sales tax rate (%) <input name="taxRate" type="number" min="0" max="30" step="any" value="0"></label>
+<label>Trade-in value ($) <input name="trade" type="number" min="0" step="any" value="0"></label>
+<label>Still owed on trade-in ($) <input name="payoff" type="number" min="0" step="any" value="0"></label>
+<label>Trade-in lowers the taxed amount <input name="tradeTaxCredit" type="checkbox" checked></label>
+<label>Cash down ($) <input name="down" type="number" min="0" step="any" value="0"></label>
+<label>Interest rate (APR %) <input name="apr" type="number" min="0" max="100" step="any" value="0"></label>
+<label>Loan length (months) <input name="months" type="number" min="1" max="120" step="1" value="60" required></label>
+<button>Calculate</button></form>
+<p id="err" role="alert"></p>
+<dl id="out" hidden><dt>Most you can pay for the car</dt><dd data-out="maxPrice"></dd><dt>Out-the-door price</dt><dd data-out="outTheDoor"></dd><dt>Amount financed</dt><dd data-out="financed"></dd><dt>Monthly payment</dt><dd data-out="payment"></dd><dt>Total interest</dt><dd data-out="totalInterest"></dd></dl>
+<p><small>Estimate only. Tax rules and fees vary by state and county; ask the dealer for a written buyer&#x27;s order.</small></p>
+<p>More tools: <a href="./">Car out-the-door price and payment calculator</a></p>
+<script src="calc.js"></script><script src="page.js"></script>
+</body></html>
