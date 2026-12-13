@@ -1,26 +1,31 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>¿Cuánto carro puedo pagar? Calculadora</title><meta name="description" content="Empiece con el pago mensual que puede pagar y vea el precio máximo del carro, ya con impuestos, cargos y su carro a cuenta.">
+<title>¿Cuánto carro puedo pagar? Calculadora | CarroCalc</title><meta name="description" content="Empiece con el pago mensual que puede pagar y vea el precio máximo del carro, ya con impuestos, cargos y su carro a cuenta.">
+<meta name="theme-color" content="#0b2545">
 <link rel="alternate" hreflang="en" href="https://jasan4918.github.io/carro-calc/afford.html"><link rel="alternate" hreflang="es" href="https://jasan4918.github.io/carro-calc/es/afford.html">
-<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222}label{display:flex;justify-content:space-between;gap:1rem;margin:.4rem 0}input[type=number]{width:9rem}button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem}#err{color:#b00}dl{display:grid;grid-template-columns:auto auto;gap:.3rem 1rem}dd{margin:0;font-weight:600}</style>
+<link rel="stylesheet" href="../style.css">
 </head><body>
-<p><a href="../afford.html">In English</a></p>
-<h1>¿Cuánto carro puedo pagar? Calculadora</h1><p>Sepa su precio máximo antes de llegar al dealer. Ponga el pago que puede pagar y vea lo más que debe pagar por el carro.</p>
-<form id="calc" data-fn="afford" data-err="Revise los números">
-<label>Pago mensual que puede pagar ($) <input name="budget" type="number" min="0" step="any" required></label>
-<label>Cargos del dealer y título ($) <input name="fees" type="number" min="0" step="any" value="0"></label>
-<label>Impuesto de venta (%) <input name="taxRate" type="number" min="0" max="30" step="any" value="0"></label>
-<label>Valor de su carro a cuenta ($) <input name="trade" type="number" min="0" step="any" value="0"></label>
-<label>Lo que todavía debe de ese carro ($) <input name="payoff" type="number" min="0" step="any" value="0"></label>
-<label>El carro a cuenta baja el monto con impuesto <input name="tradeTaxCredit" type="checkbox" checked></label>
-<label>Enganche ($) <input name="down" type="number" min="0" step="any" value="0"></label>
-<label>Tasa de interés (APR %) <input name="apr" type="number" min="0" max="100" step="any" value="0"></label>
-<label>Plazo del préstamo (meses) <input name="months" type="number" min="1" max="120" step="1" value="60" required></label>
-<button>Calcular</button></form>
+<header class="top"><div class="wrap"><a class="brand" href="./">CarroCalc<small>Números claros para comprar carro</small></a>
+<a class="lang" href="../afford.html" hreflang="en">EN</a><details class="menu"><summary>Menú</summary><nav class="panel"><b>Calculadoras</b><a href="./">Calculadora de precio final y pago mensual de carro</a><a href="afford.html" aria-current="page">¿Cuánto carro puedo pagar? Calculadora</a><a href="compare.html">Compare dos ofertas de préstamo: ¿cuál cuesta menos en total?</a><a href="house-hack.html">Analizador de house hack: ¿cuánto le cuesta realmente vivir ahí?</a><b>Guías</b><a href="comprar-carro-con-itin.html">Cómo comprar un carro con ITIN (sin Social Security)</a></nav></details></div></header>
+<main class="wrap">
+<h1>¿Cuánto carro puedo pagar? Calculadora</h1><p class="lead">Sepa su precio máximo antes de llegar al dealer. Ponga el pago que puede pagar y vea lo más que debe pagar por el carro.</p>
+<form id="calc" class="card" data-fn="afford" data-err="Revise los números" novalidate>
+<label class="field"><span>Pago mensual que puede pagar ($)</span><input name="budget" inputmode="decimal" type="number" min="0" step="any" required></label>
+<label class="field"><span>Cargos del dealer y título ($)</span><input name="fees" inputmode="decimal" type="number" min="0" step="any" value="0"></label>
+<label class="field"><span>Impuesto de venta (%)</span><input name="taxRate" inputmode="decimal" type="number" min="0" max="30" step="any" value="0"></label>
+<label class="field"><span>Valor de su carro a cuenta ($)</span><input name="trade" inputmode="decimal" type="number" min="0" step="any" value="0"></label>
+<label class="field"><span>Lo que todavía debe de ese carro ($)</span><input name="payoff" inputmode="decimal" type="number" min="0" step="any" value="0"></label>
+<label class="check full"><input name="tradeTaxCredit" type="checkbox" checked> El carro a cuenta baja el monto con impuesto</label>
+<label class="field"><span>Enganche ($)</span><input name="down" inputmode="decimal" type="number" min="0" step="any" value="0"></label>
+<label class="field"><span>Tasa de interés (APR %)</span><input name="apr" inputmode="decimal" type="number" min="0" max="100" step="any" value="0"></label>
+<label class="field"><span>Plazo del préstamo (meses)</span><input name="months" inputmode="decimal" type="number" min="1" max="120" step="1" value="60" required></label>
+<button class="full">Calcular</button></form>
 <p id="err" role="alert"></p>
-<dl id="out" hidden><dt>Lo máximo que puede pagar por el carro</dt><dd data-out="maxPrice"></dd><dt>Precio final (out-the-door)</dt><dd data-out="outTheDoor"></dd><dt>Monto financiado</dt><dd data-out="financed"></dd><dt>Pago mensual</dt><dd data-out="payment"></dd><dt>Interés total</dt><dd data-out="totalInterest"></dd></dl>
-<p><small>Solo es un estimado. Los impuestos y cargos cambian según el estado y el condado; pida al dealer la orden de compra por escrito.</small></p>
-<p>Más herramientas: <a href="./">Calculadora de precio final y pago mensual de carro</a> · <a href="compare.html">Compare dos ofertas de préstamo: ¿cuál cuesta menos en total?</a> · <a href="house-hack.html">Analizador de house hack: ¿cuánto le cuesta realmente vivir ahí?</a></p>
-<p>Guías: <a href="comprar-carro-con-itin.html">Cómo comprar un carro con ITIN (sin Social Security)</a></p>
+<dl id="out" hidden aria-live="polite"><div><dt>Lo máximo que puede pagar por el carro</dt><dd data-out="maxPrice"></dd></div><div><dt>Precio final (out-the-door)</dt><dd data-out="outTheDoor"></dd></div><div><dt>Monto financiado</dt><dd data-out="financed"></dd></div><div><dt>Pago mensual</dt><dd data-out="payment"></dd></div><div><dt>Interés total</dt><dd data-out="totalInterest"></dd></div></dl>
+<p class="note">Solo es un estimado. Los impuestos y cargos cambian según el estado y el condado; pida al dealer la orden de compra por escrito.</p>
+</main>
+<footer><div class="wrap"><h2>Calculadoras</h2><ul class="links"><li><a href="./">Calculadora de precio final y pago mensual de carro</a></li><li><a href="afford.html">¿Cuánto carro puedo pagar? Calculadora</a></li><li><a href="compare.html">Compare dos ofertas de préstamo: ¿cuál cuesta menos en total?</a></li><li><a href="house-hack.html">Analizador de house hack: ¿cuánto le cuesta realmente vivir ahí?</a></li></ul>
+<h2 style="margin-top:18px">Guías</h2><ul class="links"><li><a href="comprar-carro-con-itin.html">Cómo comprar un carro con ITIN (sin Social Security)</a></li></ul>
+<p>Esta es información general, no es asesoría legal ni financiera. Las reglas varían según el estado y el prestamista.</p><p>&copy; CarroCalc</p></div></footer>
 <script src="../calc.js"></script><script src="../page.js"></script>
 </body></html>

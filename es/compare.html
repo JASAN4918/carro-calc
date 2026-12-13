@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Compare dos ofertas de préstamo: ¿cuál cuesta menos en total?</title><meta name="description" content="Compare dos ofertas de préstamo de carro lado a lado. Los dealers suelen alargar el plazo para bajar el pago; vea cuánto cuesta realmente cada oferta.">
+<title>Compare dos ofertas de préstamo: ¿cuál cuesta menos en total? | CarroCalc</title><meta name="description" content="Compare dos ofertas de préstamo de carro lado a lado. Los dealers suelen alargar el plazo para bajar el pago; vea cuánto cuesta realmente cada oferta.">
+<meta name="theme-color" content="#0b2545">
 <link rel="alternate" hreflang="en" href="https://jasan4918.github.io/carro-calc/compare.html"><link rel="alternate" hreflang="es" href="https://jasan4918.github.io/carro-calc/es/compare.html">
-<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222}label{display:flex;justify-content:space-between;gap:1rem;margin:.4rem 0}input[type=number]{width:9rem}button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem}#err{color:#b00}dl{display:grid;grid-template-columns:auto auto;gap:.3rem 1rem}dd{margin:0;font-weight:600}</style>
+<link rel="stylesheet" href="../style.css">
 </head><body>
-<p><a href="../compare.html">In English</a></p>
-<h1>Compare dos ofertas de préstamo: ¿cuál cuesta menos en total?</h1><p>Un pago mensual más bajo le puede costar más. Ponga las dos ofertas y compare el total que pagará.</p>
-<form id="calc" data-fn="compare" data-err="Revise los números">
-<label>Monto a financiar ($) <input name="amount" type="number" min="0" max="10000000" step="any" required></label>
-<label>Oferta A: tasa de interés (APR %) <input name="aprA" type="number" min="0" max="100" step="any" required></label>
-<label>Oferta A: plazo del préstamo (meses) <input name="monthsA" type="number" min="1" max="120" step="1" required></label>
-<label>Oferta B: tasa de interés (APR %) <input name="aprB" type="number" min="0" max="100" step="any" required></label>
-<label>Oferta B: plazo del préstamo (meses) <input name="monthsB" type="number" min="1" max="120" step="1" required></label>
-<button>Calcular</button></form>
+<header class="top"><div class="wrap"><a class="brand" href="./">CarroCalc<small>Números claros para comprar carro</small></a>
+<a class="lang" href="../compare.html" hreflang="en">EN</a><details class="menu"><summary>Menú</summary><nav class="panel"><b>Calculadoras</b><a href="./">Calculadora de precio final y pago mensual de carro</a><a href="afford.html">¿Cuánto carro puedo pagar? Calculadora</a><a href="compare.html" aria-current="page">Compare dos ofertas de préstamo: ¿cuál cuesta menos en total?</a><a href="house-hack.html">Analizador de house hack: ¿cuánto le cuesta realmente vivir ahí?</a><b>Guías</b><a href="comprar-carro-con-itin.html">Cómo comprar un carro con ITIN (sin Social Security)</a></nav></details></div></header>
+<main class="wrap">
+<h1>Compare dos ofertas de préstamo: ¿cuál cuesta menos en total?</h1><p class="lead">Un pago mensual más bajo le puede costar más. Ponga las dos ofertas y compare el total que pagará.</p>
+<form id="calc" class="card" data-fn="compare" data-err="Revise los números" novalidate>
+<label class="field"><span>Monto a financiar ($)</span><input name="amount" inputmode="decimal" type="number" min="0" max="10000000" step="any" required></label>
+<label class="field"><span>Oferta A: tasa de interés (APR %)</span><input name="aprA" inputmode="decimal" type="number" min="0" max="100" step="any" required></label>
+<label class="field"><span>Oferta A: plazo del préstamo (meses)</span><input name="monthsA" inputmode="decimal" type="number" min="1" max="120" step="1" required></label>
+<label class="field"><span>Oferta B: tasa de interés (APR %)</span><input name="aprB" inputmode="decimal" type="number" min="0" max="100" step="any" required></label>
+<label class="field"><span>Oferta B: plazo del préstamo (meses)</span><input name="monthsB" inputmode="decimal" type="number" min="1" max="120" step="1" required></label>
+<button class="full">Calcular</button></form>
 <p id="err" role="alert"></p>
-<dl id="out" hidden><dt>Oferta A: pago mensual</dt><dd data-out="paymentA"></dd><dt>Oferta B: pago mensual</dt><dd data-out="paymentB"></dd><dt>Oferta A: total que pagará</dt><dd data-out="totalA"></dd><dt>Oferta B: total que pagará</dt><dd data-out="totalB"></dd><dt>Diferencia, A menos B (negativo significa que A cuesta menos)</dt><dd data-out="difference"></dd></dl>
-<p><small>Solo es un estimado. Los impuestos y cargos cambian según el estado y el condado; pida al dealer la orden de compra por escrito.</small></p>
-<p>Más herramientas: <a href="./">Calculadora de precio final y pago mensual de carro</a> · <a href="afford.html">¿Cuánto carro puedo pagar? Calculadora</a> · <a href="house-hack.html">Analizador de house hack: ¿cuánto le cuesta realmente vivir ahí?</a></p>
-<p>Guías: <a href="comprar-carro-con-itin.html">Cómo comprar un carro con ITIN (sin Social Security)</a></p>
+<dl id="out" hidden aria-live="polite"><div><dt>Oferta A: pago mensual</dt><dd data-out="paymentA"></dd></div><div><dt>Oferta B: pago mensual</dt><dd data-out="paymentB"></dd></div><div><dt>Oferta A: total que pagará</dt><dd data-out="totalA"></dd></div><div><dt>Oferta B: total que pagará</dt><dd data-out="totalB"></dd></div><div><dt>Diferencia, A menos B (negativo significa que A cuesta menos)</dt><dd data-out="difference"></dd></div></dl>
+<p class="note">Solo es un estimado. Los impuestos y cargos cambian según el estado y el condado; pida al dealer la orden de compra por escrito.</p>
+</main>
+<footer><div class="wrap"><h2>Calculadoras</h2><ul class="links"><li><a href="./">Calculadora de precio final y pago mensual de carro</a></li><li><a href="afford.html">¿Cuánto carro puedo pagar? Calculadora</a></li><li><a href="compare.html">Compare dos ofertas de préstamo: ¿cuál cuesta menos en total?</a></li><li><a href="house-hack.html">Analizador de house hack: ¿cuánto le cuesta realmente vivir ahí?</a></li></ul>
+<h2 style="margin-top:18px">Guías</h2><ul class="links"><li><a href="comprar-carro-con-itin.html">Cómo comprar un carro con ITIN (sin Social Security)</a></li></ul>
+<p>Esta es información general, no es asesoría legal ni financiera. Las reglas varían según el estado y el prestamista.</p><p>&copy; CarroCalc</p></div></footer>
 <script src="../calc.js"></script><script src="../page.js"></script>
 </body></html>

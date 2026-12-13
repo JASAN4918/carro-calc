@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Compare two loan offers: which costs less in total?</title><meta name="description" content="Compare two car loan offers side by side. Dealers often stretch the loan to lower the payment; see what each offer really costs in total.">
+<title>Compare two loan offers: which costs less in total? | CarroCalc</title><meta name="description" content="Compare two car loan offers side by side. Dealers often stretch the loan to lower the payment; see what each offer really costs in total.">
+<meta name="theme-color" content="#0b2545">
 <link rel="alternate" hreflang="en" href="https://jasan4918.github.io/carro-calc/compare.html"><link rel="alternate" hreflang="es" href="https://jasan4918.github.io/carro-calc/es/compare.html">
-<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222}label{display:flex;justify-content:space-between;gap:1rem;margin:.4rem 0}input[type=number]{width:9rem}button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem}#err{color:#b00}dl{display:grid;grid-template-columns:auto auto;gap:.3rem 1rem}dd{margin:0;font-weight:600}</style>
+<link rel="stylesheet" href="style.css">
 </head><body>
-<p><a href="es/compare.html">En español</a></p>
-<h1>Compare two loan offers: which costs less in total?</h1><p>A lower monthly payment can cost you more. Enter both offers and compare the total you will pay.</p>
-<form id="calc" data-fn="compare" data-err="Check your numbers">
-<label>Amount financed ($) <input name="amount" type="number" min="0" max="10000000" step="any" required></label>
-<label>Offer A: interest rate (APR %) <input name="aprA" type="number" min="0" max="100" step="any" required></label>
-<label>Offer A: loan length (months) <input name="monthsA" type="number" min="1" max="120" step="1" required></label>
-<label>Offer B: interest rate (APR %) <input name="aprB" type="number" min="0" max="100" step="any" required></label>
-<label>Offer B: loan length (months) <input name="monthsB" type="number" min="1" max="120" step="1" required></label>
-<button>Calculate</button></form>
+<header class="top"><div class="wrap"><a class="brand" href="./">CarroCalc<small>Honest car-buying math</small></a>
+<a class="lang" href="es/compare.html" hreflang="es">ES</a><details class="menu"><summary>Menu</summary><nav class="panel"><b>Calculators</b><a href="./">Car out-the-door price and payment calculator</a><a href="afford.html">How much car can I afford? Calculator</a><a href="compare.html" aria-current="page">Compare two loan offers: which costs less in total?</a><a href="house-hack.html">House-hack deal analyzer: what living there really costs you</a><b>Guides</b><a href="comprar-carro-con-itin.html">How to buy a car with an ITIN (no Social Security number)</a></nav></details></div></header>
+<main class="wrap">
+<h1>Compare two loan offers: which costs less in total?</h1><p class="lead">A lower monthly payment can cost you more. Enter both offers and compare the total you will pay.</p>
+<form id="calc" class="card" data-fn="compare" data-err="Check your numbers" novalidate>
+<label class="field"><span>Amount financed ($)</span><input name="amount" inputmode="decimal" type="number" min="0" max="10000000" step="any" required></label>
+<label class="field"><span>Offer A: interest rate (APR %)</span><input name="aprA" inputmode="decimal" type="number" min="0" max="100" step="any" required></label>
+<label class="field"><span>Offer A: loan length (months)</span><input name="monthsA" inputmode="decimal" type="number" min="1" max="120" step="1" required></label>
+<label class="field"><span>Offer B: interest rate (APR %)</span><input name="aprB" inputmode="decimal" type="number" min="0" max="100" step="any" required></label>
+<label class="field"><span>Offer B: loan length (months)</span><input name="monthsB" inputmode="decimal" type="number" min="1" max="120" step="1" required></label>
+<button class="full">Calculate</button></form>
 <p id="err" role="alert"></p>
-<dl id="out" hidden><dt>Offer A: monthly payment</dt><dd data-out="paymentA"></dd><dt>Offer B: monthly payment</dt><dd data-out="paymentB"></dd><dt>Offer A: total you pay</dt><dd data-out="totalA"></dd><dt>Offer B: total you pay</dt><dd data-out="totalB"></dd><dt>Difference, A minus B (negative means A costs less)</dt><dd data-out="difference"></dd></dl>
-<p><small>Estimate only. Tax rules and fees vary by state and county; ask the dealer for a written buyer&#x27;s order.</small></p>
-<p>More tools: <a href="./">Car out-the-door price and payment calculator</a> · <a href="afford.html">How much car can I afford? Calculator</a> · <a href="house-hack.html">House-hack deal analyzer: what living there really costs you</a></p>
-<p>Guides: <a href="comprar-carro-con-itin.html">How to buy a car with an ITIN (no Social Security number)</a></p>
+<dl id="out" hidden aria-live="polite"><div><dt>Offer A: monthly payment</dt><dd data-out="paymentA"></dd></div><div><dt>Offer B: monthly payment</dt><dd data-out="paymentB"></dd></div><div><dt>Offer A: total you pay</dt><dd data-out="totalA"></dd></div><div><dt>Offer B: total you pay</dt><dd data-out="totalB"></dd></div><div><dt>Difference, A minus B (negative means A costs less)</dt><dd data-out="difference"></dd></div></dl>
+<p class="note">Estimate only. Tax rules and fees vary by state and county; ask the dealer for a written buyer&#x27;s order.</p>
+</main>
+<footer><div class="wrap"><h2>Calculators</h2><ul class="links"><li><a href="./">Car out-the-door price and payment calculator</a></li><li><a href="afford.html">How much car can I afford? Calculator</a></li><li><a href="compare.html">Compare two loan offers: which costs less in total?</a></li><li><a href="house-hack.html">House-hack deal analyzer: what living there really costs you</a></li></ul>
+<h2 style="margin-top:18px">Guides</h2><ul class="links"><li><a href="comprar-carro-con-itin.html">How to buy a car with an ITIN (no Social Security number)</a></li></ul>
+<p>This is general information, not legal or financial advice. Rules vary by state and lender.</p><p>&copy; CarroCalc</p></div></footer>
 <script src="calc.js"></script><script src="page.js"></script>
 </body></html>
