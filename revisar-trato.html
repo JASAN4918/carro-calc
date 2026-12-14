@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check your car deal before you sign: free calculator | CarroCalc</title><meta name="description" content="Enter the numbers from the dealer&#x27;s paper and see whether the monthly payment matches the loan math, and what add-ons and a higher rate cost you.">
+<meta name="theme-color" content="#0b2545">
+<link rel="alternate" hreflang="en" href="https://jasan4918.github.io/carro-calc/revisar-trato.html"><link rel="alternate" hreflang="es" href="https://jasan4918.github.io/carro-calc/es/revisar-trato.html">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="./">CarroCalc<small>Honest car-buying math</small></a>
+<a class="lang" href="es/revisar-trato.html" hreflang="es">ES</a><details class="menu"><summary>Menu</summary><nav class="panel"><b>Calculators</b><a href="./">Car out-the-door price and payment calculator</a><a href="afford.html">How much car can I afford? Calculator</a><a href="compare.html">Compare two loan offers: which costs less in total?</a><a href="revisar-trato.html" aria-current="page">Check your car deal before you sign: free calculator</a><b>Guides</b><a href="comprar-carro-con-itin.html">How to buy a car with an ITIN (no Social Security number)</a></nav></details></div></header>
+<main class="wrap">
+<h1>Check your car deal before you sign: free calculator</h1><p class="lead">Enter the numbers from the dealer&#x27;s paper. If the quoted payment is higher than the math, ask what&#x27;s inside it before you sign.</p>
+<form id="calc" class="card" data-fn="checkDeal" data-err="Check your numbers" novalidate>
+<label class="field"><span>Amount financed ($)</span><input name="amountFinanced" inputmode="decimal" type="number" min="0" max="10000000" step="any" required></label>
+<label class="field"><span>Monthly payment written on the deal sheet ($)</span><input name="quotedPayment" inputmode="decimal" type="number" min="0" max="1000000" step="any" required></label>
+<label class="field"><span>Total add-ons: warranty, GAP, VIN etching, protection packages ($)</span><input name="addOns" inputmode="decimal" type="number" min="0" max="1000000" step="any" value="0"></label>
+<label class="field"><span>Doc fee ($)</span><input name="docFee" inputmode="decimal" type="number" min="0" max="100000" step="any" value="0"></label>
+<label class="field"><span>Interest rate (APR %)</span><input name="apr" inputmode="decimal" type="number" min="0" max="100" step="any" value="0"></label>
+<label class="field"><span>Rate your bank or credit union approved (APR %, optional)</span><input name="bankApr" inputmode="decimal" type="number" min="0" max="100" step="any"></label>
+<label class="field"><span>Loan length (months)</span><input name="months" inputmode="decimal" type="number" min="1" max="120" step="1" value="60" required></label>
+<button class="full">Calculate</button></form>
+<p id="err" role="alert"></p>
+<dl id="out" hidden aria-live="polite"><div><dt>Payment the math supports</dt><dd data-out="correctPayment"></dd></div><div><dt>Difference per month</dt><dd data-out="paymentGap"></dd></div><div><dt>Difference over the whole loan</dt><dd data-out="hiddenOverLoan"></dd></div><div><dt>What the extras really cost</dt><dd data-out="addOnsCost"></dd></div><div><dt>Cost of the higher rate</dt><dd data-out="rateMarkupCost"></dd></div><div><dt>Doc fee</dt><dd data-out="docFee"></dd></div></dl>
+<p class="note">Estimate only. Tax rules and fees vary by state and county; ask the dealer for a written buyer&#x27;s order.</p>
+</main>
+<footer><div class="wrap"><h2>Calculators</h2><ul class="links"><li><a href="./">Car out-the-door price and payment calculator</a></li><li><a href="afford.html">How much car can I afford? Calculator</a></li><li><a href="compare.html">Compare two loan offers: which costs less in total?</a></li><li><a href="revisar-trato.html">Check your car deal before you sign: free calculator</a></li></ul>
+<h2 style="margin-top:18px">Guides</h2><ul class="links"><li><a href="comprar-carro-con-itin.html">How to buy a car with an ITIN (no Social Security number)</a></li></ul>
+<p>This is general information, not legal or financial advice. Rules vary by state and lender.</p><p>&copy; CarroCalc</p></div></footer>
+<script src="calc.js"></script><script src="page.js"></script>
+</body></html>

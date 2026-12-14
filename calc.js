@@ -101,8 +101,39 @@
     };
   }
 
+  // Checks the deal sheet's monthly payment against the loan math, and what add-ons and a higher rate cost.
+  // bankApr is optional: when empty, the rate markup is 0 (the comparison rate is the dealer's apr).
+  function checkDeal(input) {
+    var amountFinanced = num('amountFinanced', input.amountFinanced, 0, 10000000);
+    var apr = num('apr', input.apr || 0, 0, 100);
+    var months = num('months', input.months, 1, 120);
+    if (months !== Math.floor(months)) throw new Error('months: must be a whole number');
+    var quotedPayment = num('quotedPayment', input.quotedPayment, 0, 1000000);
+    var addOns = num('addOns', input.addOns || 0, 0, 1000000);
+    var docFee = num('docFee', input.docFee || 0, 0, 100000);
+    var hasBank = input.bankApr !== undefined && input.bankApr !== null && String(input.bankApr).trim() !== '';
+    var bankApr = hasBank ? num('bankApr', input.bankApr, 0, 100) : apr;
+
+    var correctPayment = deal({ price: amountFinanced, apr: apr, months: months }).payment;
+    var addOnsPayment = deal({ price: addOns, apr: apr, months: months }).payment;
+    var markup = 0;
+    if (hasBank && bankApr < apr) {
+      markup = deal({ price: amountFinanced, apr: apr, months: months }).totalInterest -
+               deal({ price: amountFinanced, apr: bankApr, months: months }).totalInterest;
+    }
+    var gap = round(quotedPayment - correctPayment);
+    return {
+      correctPayment: correctPayment,
+      paymentGap: gap,
+      hiddenOverLoan: round(gap * months),
+      addOnsCost: round(addOns + (addOnsPayment * months - addOns)),
+      rateMarkupCost: round(markup),
+      docFee: round(docFee)
+    };
+  }
+
   function round(x) { return Math.round(x * 100) / 100; }
 
-  root.CarCalc = { deal: deal, afford: afford, compare: compare, houseHack: houseHack };
+  root.CarCalc = { deal: deal, afford: afford, compare: compare, houseHack: houseHack, checkDeal: checkDeal };
   if (typeof module !== 'undefined') module.exports = root.CarCalc;
 })(typeof window !== 'undefined' ? window : globalThis);

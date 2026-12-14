@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revise su trato antes de firmar: calculadora gratis | CarroCalc</title><meta name="description" content="Ponga los números del papel del dealer y vea si el pago mensual coincide con la matemática del préstamo, y cuánto le cuestan los extras y una tasa más alta.">
+<meta name="theme-color" content="#0b2545">
+<link rel="alternate" hreflang="en" href="https://jasan4918.github.io/carro-calc/revisar-trato.html"><link rel="alternate" hreflang="es" href="https://jasan4918.github.io/carro-calc/es/revisar-trato.html">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="./">CarroCalc<small>Números claros para comprar carro</small></a>
+<a class="lang" href="../revisar-trato.html" hreflang="en">EN</a><details class="menu"><summary>Menú</summary><nav class="panel"><b>Calculadoras</b><a href="./">Calculadora de precio final y pago mensual de carro</a><a href="afford.html">¿Cuánto carro puedo pagar? Calculadora</a><a href="compare.html">Compare dos ofertas de préstamo: ¿cuál cuesta menos en total?</a><a href="revisar-trato.html" aria-current="page">Revise su trato antes de firmar: calculadora gratis</a><b>Guías</b><a href="comprar-carro-con-itin.html">Cómo comprar un carro con ITIN (sin Social Security)</a></nav></details></div></header>
+<main class="wrap">
+<h1>Revise su trato antes de firmar: calculadora gratis</h1><p class="lead">Ponga los números que le dieron en el papel del dealer. Si el pago que le ofrecen es más alto que la matemática, pregunte qué incluye antes de firmar. Esto es solo información educativa.</p>
+<form id="calc" class="card" data-fn="checkDeal" data-err="Revise los números" novalidate>
+<label class="field"><span>Monto a financiar ($)</span><input name="amountFinanced" inputmode="decimal" type="number" min="0" max="10000000" step="any" required></label>
+<label class="field"><span>Pago mensual que le pusieron en el papel ($)</span><input name="quotedPayment" inputmode="decimal" type="number" min="0" max="1000000" step="any" required></label>
+<label class="field"><span>Total de extras: garantía, GAP, grabado VIN, paquetes ($)</span><input name="addOns" inputmode="decimal" type="number" min="0" max="1000000" step="any" value="0"></label>
+<label class="field"><span>Cargo de documentos / doc fee ($)</span><input name="docFee" inputmode="decimal" type="number" min="0" max="100000" step="any" value="0"></label>
+<label class="field"><span>Tasa de interés (APR %)</span><input name="apr" inputmode="decimal" type="number" min="0" max="100" step="any" value="0"></label>
+<label class="field"><span>Tasa que le aprobó su banco o cooperativa (APR %, opcional)</span><input name="bankApr" inputmode="decimal" type="number" min="0" max="100" step="any"></label>
+<label class="field"><span>Plazo del préstamo (meses)</span><input name="months" inputmode="decimal" type="number" min="1" max="120" step="1" value="60" required></label>
+<button class="full">Calcular</button></form>
+<p id="err" role="alert"></p>
+<dl id="out" hidden aria-live="polite"><div><dt>Pago correcto según la matemática</dt><dd data-out="correctPayment"></dd></div><div><dt>Diferencia por mes</dt><dd data-out="paymentGap"></dd></div><div><dt>Diferencia en todo el préstamo</dt><dd data-out="hiddenOverLoan"></dd></div><div><dt>Lo que de verdad le cuestan los extras</dt><dd data-out="addOnsCost"></dd></div><div><dt>Costo de la tasa más alta</dt><dd data-out="rateMarkupCost"></dd></div><div><dt>Cargo de documentos</dt><dd data-out="docFee"></dd></div></dl>
+<p class="note">Solo es un estimado. Los impuestos y cargos cambian según el estado y el condado; pida al dealer la orden de compra por escrito.</p>
+</main>
+<footer><div class="wrap"><h2>Calculadoras</h2><ul class="links"><li><a href="./">Calculadora de precio final y pago mensual de carro</a></li><li><a href="afford.html">¿Cuánto carro puedo pagar? Calculadora</a></li><li><a href="compare.html">Compare dos ofertas de préstamo: ¿cuál cuesta menos en total?</a></li><li><a href="revisar-trato.html">Revise su trato antes de firmar: calculadora gratis</a></li></ul>
+<h2 style="margin-top:18px">Guías</h2><ul class="links"><li><a href="comprar-carro-con-itin.html">Cómo comprar un carro con ITIN (sin Social Security)</a></li></ul>
+<p>Esta es información general, no es asesoría legal ni financiera. Las reglas varían según el estado y el prestamista.</p><p>&copy; CarroCalc</p></div></footer>
+<script src="../calc.js"></script><script src="../page.js"></script>
+</body></html>
