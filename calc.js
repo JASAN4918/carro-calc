@@ -101,8 +101,17 @@
     };
   }
 
-  // Checks the deal sheet's monthly payment against the loan math, and what add-ons and a higher rate cost.
+  // Checks the deal sheet's payment against the loan math, and what add-ons and a higher rate cost.
   // bankApr is optional: when empty, the rate markup is 0 (the comparison rate is the dealer's apr).
+  // payFreq: monthly (default), biweekly or weekly; quotedPayment and the result are per payment.
+  // BHPH = buy-here-pay-here. 25.39% / 14.60%: Federal Reserve FEDS Note 2026-05-08 (averages, not a legal limit).
+  var BHPH_APR = 25.39, SUBPRIME_APR = 14.6, PER_YEAR = { monthly: 12, biweekly: 26, weekly: 52 };
+
+  function pmt(principal, apr, perYear, n) {
+    var r = apr / 100 / perYear;
+    return r === 0 ? principal / n : principal * r / (1 - Math.pow(1 + r, -n));
+  }
+
   function checkDeal(input) {
     var amountFinanced = num('amountFinanced', input.amountFinanced, 0, 10000000);
     var apr = num('apr', input.apr || 0, 0, 100);
@@ -113,22 +122,35 @@
     var docFee = num('docFee', input.docFee || 0, 0, 100000);
     var hasBank = input.bankApr !== undefined && input.bankApr !== null && String(input.bankApr).trim() !== '';
     var bankApr = hasBank ? num('bankApr', input.bankApr, 0, 100) : apr;
+    var freq = input.payFreq === undefined || input.payFreq === '' ? 'monthly' : input.payFreq;
+    if (!PER_YEAR[freq]) throw new Error('payFreq: must be monthly, biweekly or weekly');
+    var py = PER_YEAR[freq];
+    var n = Math.round(months * py / 12);
 
-    var correctPayment = deal({ price: amountFinanced, apr: apr, months: months }).payment;
-    var addOnsPayment = deal({ price: addOns, apr: apr, months: months }).payment;
+    var correctPayment = round(pmt(amountFinanced, apr, py, n));
+    var addOnsTotal = round(round(pmt(addOns, apr, py, n)) * n);
     var markup = 0;
     if (hasBank && bankApr < apr) {
-      markup = deal({ price: amountFinanced, apr: apr, months: months }).totalInterest -
-               deal({ price: amountFinanced, apr: bankApr, months: months }).totalInterest;
+      markup = round(pmt(amountFinanced, apr, py, n) * n - amountFinanced) -
+               round(pmt(amountFinanced, bankApr, py, n) * n - amountFinanced);
     }
     var gap = round(quotedPayment - correctPayment);
+    var flags = [];
+    if (apr > BHPH_APR) flags.push('aprAboveBhph');
+    else if (apr > SUBPRIME_APR) flags.push('aprAboveSubprime');
+    if (input.gps) flags.push('gps');
+    if (!input.reportsCredit) flags.push('noReportPromise');
+    if (addOns > 0) flags.push('addOnsFinanced');
     return {
       correctPayment: correctPayment,
       paymentGap: gap,
-      hiddenOverLoan: round(gap * months),
-      addOnsCost: round(addOns + (addOnsPayment * months - addOns)),
+      hiddenOverLoan: round(gap * n),
+      totalOfPayments: round(quotedPayment * n),
+      addOnsCost: addOnsTotal,
       rateMarkupCost: round(markup),
-      docFee: round(docFee)
+      docFee: round(docFee),
+      payments: n,
+      flags: flags
     };
   }
 

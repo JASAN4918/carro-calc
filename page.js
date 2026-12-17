@@ -15,6 +15,16 @@
       Array.prototype.forEach.call(out.querySelectorAll('[data-out]'), function (el) {
         el.textContent = money.format(d[el.dataset.out]);
       });
+      var fl = document.getElementById('flags');
+      if (fl && d.flags) {
+        var msgs = JSON.parse(fl.dataset.msgs);
+        fl.textContent = '';
+        d.flags.forEach(function (c) {
+          var li = document.createElement('li');
+          li.textContent = msgs[c];
+          fl.appendChild(li);
+        });
+      }
       out.hidden = false;
       if (out.scrollIntoView) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
       err.textContent = '';
